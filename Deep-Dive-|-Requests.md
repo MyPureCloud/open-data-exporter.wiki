@@ -35,45 +35,10 @@ _(string)_ The human-friendly name of the object. This value is completely arbit
 
 _(string)_ The type of the request determines which API will will be executed. The following values are supported:
 
-* **conversationDetail** 
-	* Executes POST /api/v2/analytics/conversations/details/query
-	* Allowed properties:
-		* name
-		* type
-		* strategy = query
-		* body
-		* transforms
-		* customData
-* **conversationAggregate** 
-	* Executes POST /api/v2/analytics/conversations/aggregates/query
-	* Allowed properties:
-		* name
-		* type
-		* strategy = query
-		* body
-		* transforms
-		* customData
-* **userAggregate** 
-	* Executes POST /api/v2/analytics/users/aggregates/query
-	* Allowed properties:
-		* name
-		* type
-		* strategy
-		* collection (with strategy = repeat)
-		* target (with strategy = repeat)
-		* body
-		* transforms
-		* customData
-* **getUsers** 
-	* Executes GET /api/v2/users
-	* Allowed properties:
-		* name
-		* type
-		* strategy = query
-		* parameters
-		* getAllPages
-		* transforms
-		* customData
+* **conversationDetail** Executes POST /api/v2/analytics/conversations/details/query
+* **conversationAggregate** Executes POST /api/v2/analytics/conversations/aggregates/query
+* **userAggregate** Executes POST /api/v2/analytics/users/aggregates/query
+* **getUsers** Executes GET /api/v2/users
 
 ## strategy
 
@@ -113,3 +78,112 @@ _(Object)_ An object of key/value pairs referencing the transforms to be applied
 ## customData
 
 _(Object)_ An object of key/value pairs defining custom data to be made available to the request and template. Each key/value pair will be set to `def.vars` as `def.vars[key] = value`.
+
+# Request Types
+
+## conversationDetail
+
+This request type makes an API request to [POST /api/v2/analytics/conversations/details/query](https://developer.mypurecloud.com/api/rest/v2/analytics/index.html#postAnalyticsConversationsDetailsQuery). The body should be a JSON object. To easily build the query bodies, use the Developer Tools [Analytics Query Builder](https://developer.mypurecloud.com/developer-tools/#/analytics-query-builder).
+
+### Schema
+
+The following schema is supported for the _conversationDetail_ request. Empty strings/objects and values in angle brackets ("&lt;text>") should be replaced with actual values.
+
+```json
+{
+  "name": "",
+  "type": "conversationDetail",
+  "strategy": "query",
+  "body": {},
+  "transforms": {
+    "<transform_name>": {
+      "$ref": "#/transforms/<transform_name>"
+    }
+  },
+  "customData": {
+    "<key>": "<value>"
+  }
+}
+```
+
+## conversationAggregate
+
+This request type makes an API request to [POST /api/v2/analytics/conversations/aggregates/query](https://developer.mypurecloud.com/api/rest/v2/analytics/index.html#postAnalyticsConversationsAggregatesQuery). The body should be a JSON object. To easily build the query bodies, use the Developer Tools [Analytics Query Builder](https://developer.mypurecloud.com/developer-tools/#/analytics-query-builder).
+
+### Schema
+
+The following schema is supported for the *conversationAggregate* request. Empty strings/objects and values in angle brackets ("&lt;text>") should be replaced with actual values.
+
+```json
+{
+  "name": "",
+  "type": "conversationAggregate",
+  "strategy": "query",
+  "body": {},
+  "transforms": {
+    "<transform_name>": {
+      "$ref": "#/transforms/<transform_name>"
+    }
+  },
+  "customData": {
+    "<key>": "<value>"
+  }
+}
+```
+
+## userAggregate
+
+This request type makes an API request to [POST /api/v2/analytics/users/aggregates/query](https://developer.mypurecloud.com/api/rest/v2/analytics/index.html#postAnalyticsUsersAggregatesQuery). The body should be a JSON object. To easily build the query bodies, use the Developer Tools [Analytics Query Builder](https://developer.mypurecloud.com/developer-tools/#/analytics-query-builder).
+
+### Schema
+
+The following schema is supported for the *userAggregate* request. Empty strings/objects and values in angle brackets ("&lt;text>") should be replaced with actual values.
+
+**Note:** The _collection_ and _target_ properties should only be set when `strategy == repeat`.
+
+```json
+{
+  "name": "",
+  "type": "userAggregate",
+  "strategy": "",
+  "collection": "",
+  "target": "",
+  "body": {},
+  "transforms": {
+    "<transform_name>": {
+      "$ref": "#/transforms/<transform_name>"
+    }
+  },
+  "customData": {
+    "<key>": "<value>"
+  }
+}
+```
+
+## getUsers
+
+This request type makes an API request to [GET /api/v2/users](https://developer.mypurecloud.com/api/rest/v2/users/index.html#getUsers). 
+
+### Schema
+
+The following schema is supported for the *getUsers* request. Empty strings/objects and values in angle brackets ("&lt;text>") should be replaced with actual values. `getAllPages` should be set to a boolean value.
+
+```json
+{
+  "name": "",
+  "type": "getUsers",
+  "strategy": "query",
+  "parameters": {
+    "<key>": "<value>"
+  },
+  "getAllPages": true,
+  "transforms": {
+    "<transform_name>": {
+      "$ref": "#/transforms/<transform_name>"
+    }
+  },
+  "customData": {
+    "<key>": "<value>"
+  }
+}
+```
