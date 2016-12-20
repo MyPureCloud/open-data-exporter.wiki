@@ -9,7 +9,7 @@ The Open Data Exporter is fully configurable via a JSON config file. This page i
 
 Top level schema:
 
-```
+```json
 {
   "purecloud": {},
   "requests": {},
@@ -28,7 +28,7 @@ This section of the config file contains settings for use by the JavaScript SDK.
 
 Schema:
 
-```
+```json
 {
   "pureCloud": {
     "clientId": "",
@@ -52,7 +52,7 @@ For additional information, see [Deep Dive: Requests](Deep-Dive-|-Requests).
 
 Schema:
 
-```
+```json
 {
   "requests": {
     "<request_name>": {
@@ -77,7 +77,7 @@ For additional information, see [Deep Dive: Transforms](Deep-Dive-|-Transforms)
 
 Schema:
 
-```
+```json
 {
   "transforms": {
     "<transform_name>": {
@@ -98,7 +98,7 @@ For additional information, see [Deep Dive: Templates](Deep-Dive-|-Templates)
 
 Schema:
 
-```
+```json
 {
   "templates": {
     "<template_name>": {
@@ -119,7 +119,7 @@ For additional information, see [Deep Dive: Exports](Deep-Dive-|-Exports)
 
 Schema:
 
-```
+```json
 {
   "exports": {
     "<export_name>": {
@@ -140,7 +140,7 @@ For additional information, see [Deep Dive: Configurations](Deep-Dive-|-Configur
 
 Schema:
 
-```
+```json
 {
   "<config_name>": {
     "name": "",
@@ -179,7 +179,7 @@ For additional information, see [Deep Dive: Jobs](Deep-Dive-|-Jobs)
 
 Schema:
 
-```
+```json
 {
   "<job_name>": {
     "name": "",
