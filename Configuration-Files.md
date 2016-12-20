@@ -1,11 +1,11 @@
 The Open Data Exporter is fully configurable via a JSON config file. This page is a TLDR guide for the config file. For in-depth information, see the deep dive guides:
 
-1. [Deep Dive: Requests](Deep-Dive:-Requests)
-2. [Deep Dive: Transforms](Deep-Dive:-Transforms)
-3. [Deep Dive: Templates](Deep-Dive:-Templates)
-4. [Deep Dive: Exports](Deep-Dive:-Exports)
-5. [Deep Dive: Configurations](Deep-Dive:-Configurations)
-6. [Deep Dive: Jobs](Deep-Dive:-Jobs)
+1. [Deep Dive: Requests](Deep-Dive-|-Requests)
+2. [Deep Dive: Transforms](Deep-Dive-|-Transforms)
+3. [Deep Dive: Templates](Deep-Dive-|-Templates)
+4. [Deep Dive: Exports](Deep-Dive-|-Exports)
+5. [Deep Dive: Configurations](Deep-Dive-|-Configurations)
+6. [Deep Dive: Jobs](Deep-Dive-|-Jobs)
 
 Top level schema:
 
@@ -48,7 +48,7 @@ Schema:
 
 This section of the config file contains configuration for API requests used to retrieve data from PureCloud. Each query type supports/requires a different combination of properties, but all properties are shown below. 
 
-For additional information, see [Deep Dive: Requests](Deep-Dive:-Requests).
+For additional information, see [Deep Dive: Requests](Deep-Dive-|-Requests).
 
 Schema:
 
@@ -73,7 +73,7 @@ Schema:
 
 This section of the config file contains configuration for the set of templates and functions used to manipulate the data. Transforms may be applied to request result data or may be used as part of a configuration's execution plan. All transform configurations must specify `"type": "transform"`.
 
-For additional information, see [Deep Dive: Transforms](Deep-Dive:-Transforms)
+For additional information, see [Deep Dive: Transforms](Deep-Dive-|-Transforms)
 
 Schema:
 
@@ -94,7 +94,7 @@ Schema:
 
 This section of the config file contains configuration for the templates to format data for exporting. Templates use literal text, variable replacement, array iteration, and execution of JavaScript functions to produce the output format.
 
-For additional information, see [Deep Dive: Templates](Deep-Dive:-Templates)
+For additional information, see [Deep Dive: Templates](Deep-Dive-|-Templates)
 
 Schema:
 
@@ -115,7 +115,7 @@ Schema:
 
 This section of the config file contains configuration for the set of export configurations used to write out data.
 
-For additional information, see [Deep Dive: Exports](Deep-Dive:-Exports)
+For additional information, see [Deep Dive: Exports](Deep-Dive-|-Exports)
 
 Schema:
 
@@ -136,7 +136,7 @@ Schema:
 
 This section of the config file contains configuration for the set of configuration profiles that define a combination of queries, transforms, templates, and exports. Each configuration profile should generally only be responsible for generating one set of data for one template. 
 
-For additional information, see [Deep Dive: Configurations](Deep-Dive:-Configurations)
+For additional information, see [Deep Dive: Configurations](Deep-Dive-|-Configurations)
 
 Schema:
 
@@ -175,7 +175,7 @@ Schema:
 This section of the config file contains configuration for the set of jobs that define the configurations to execute. 
 
 
-For additional information, see [Deep Dive: Jobs](Deep-Dive:-Jobs)
+For additional information, see [Deep Dive: Jobs](Deep-Dive-|-Jobs)
 
 Schema:
 
