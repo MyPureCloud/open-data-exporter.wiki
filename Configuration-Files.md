@@ -59,6 +59,8 @@ Schema:
       "name": "",
       "type": "",
       "strategy": "",
+      "collection": "",
+      "target": "",
       "body": {},
       "parameters": {},
       "getAllPages": {},
