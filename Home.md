@@ -43,4 +43,3 @@ The Open Data Exporter is a configurable node.js service that executes PureCloud
 * [JSON Schema Reference Parser](https://www.npmjs.com/package/json-schema-ref-parser) - Used to dereference config files
 * [doT](http://olado.github.io/doT/) - Used to process templates
 * [mkdirp](https://www.npmjs.com/package/mkdirp) - Recursively mkdir
-
