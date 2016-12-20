@@ -1,1 +1,46 @@
-Welcome to the open-data-exporter wiki!
+# Overview
+
+The Open Data Exporter is a configurable node.js service that executes PureCloud API requests, performs data calculations and transformations, and exports the data into templates. 
+
+# Implementation Steps
+
+1. Fulfil [prerequisites](prerequisites)
+2. Create a [configuration file](Configuration-Files)
+	a. [Deep Dive: Queries](deep-dive-queries)
+	b. [Deep Dive: Transforms](deep-dive-transforms)
+	c. [Deep Dive: Templates](deep-dive-templates)
+	d. [Deep Dive: Exports](deep-dive-exports)
+	e. [Deep Dive: Configurations](deep-dive-configurations)
+	f. [Deep Dive: Jobs](deep-dive-jobs)
+3. [Running the application](running-the-application)
+
+# Examples
+
+* [Abandon Report](example-abandon-report)
+* [Verint Agent Scorecard Report](verint-agent-scorecard-report)
+* [Verint Media Statistics report](verint-media-statistics-report)
+
+# Additional Resources
+
+## Guides
+
+* Dev guide: [Source Code Overview](dev-guide-source-code)
+
+## External Resources
+
+* PureCloud [Platform API](https://developer.mypurecloud.com/api/rest/v2/) - API documentation
+* PureCloud [Developer Tools](https://developer.mypurecloud.com/developer-tools/) - Tools for helping you work with the PureCloud APIs
+
+## Dependency Information
+
+* [PureCloud API SDK](https://www.npmjs.com/package/purecloud_api_sdk_javascript) - Used to make Platform API calls to PureCloud
+* [q](https://www.npmjs.com/package/q) - Module for promises
+* [Moment.js](http://momentjs.com/) - Used for date manipulation
+* [Moment Timezone](http://momentjs.com/timezone/) - Extension of Moment.js to handle timezones
+* [colors](https://www.npmjs.com/package/colors) - Used to color console messages
+* [strip-ansi](https://www.npmjs.com/package/strip-ansi) - Used by logging
+* [lodash](https://www.npmjs.com/package/lodash) - Helpful functions
+* [JSON Schema Reference Parser](https://www.npmjs.com/package/json-schema-ref-parser) - Used to dereference config files
+* [doT](http://olado.github.io/doT/) - Used to process templates
+* [mkdirp](https://www.npmjs.com/package/mkdirp) - Recursively mkdir
+
