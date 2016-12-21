@@ -14,11 +14,13 @@ To refine the execution of the application, the following command line parameter
 * **/debugAPI** - trace API information from the PureCloud API
 * **/loglevel=_&lt;level>_** - (default: verbose) enables logging up to and including the specified level: error < warning < info < debug < verbose
 * **/config=_&lt;path>_** - (default: ./config.json) path to the config file to load
-* **/jobs=_&lt;job names>_** - comma separated list of jobs to execute immediately
+* **/jobs=_&lt;job,names>_** - comma separated list of jobs to execute immediately
+* **/clientId=_&lt;client ID>_** - Overrides the PureCloud OAuth client ID in the config file
+* **/clientSecret=_&lt;client secret>_** - Overrides the PureCloud OAuth client secret in the config file
 
-For example, to use a custom config file, run two jobs, and debug the API, run the application with this command:
+For example, to use a custom config file, run two jobs, debug the API, and use credentials stored in environment variables, run the application with this command:
 
 ```shell
 cd src
-node index.js /config=/path/to/myconfig.json /jobs=job1,job2 /debugapi
+node index.js /config=/path/to/myconfig.json /jobs=job1,job2 /debugapi /clientId=$CLIENT_ID /clientSecret=$CLIENT_SECRET
 ```
