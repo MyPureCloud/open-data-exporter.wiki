@@ -52,6 +52,8 @@ Schema:
 * **timeout** _(optional, default: 5000)_ The number of milliseconds to wait for API responses
 * **environment** _(optional, default: mypurecloud.com)_ overrides the PureCloud environment (i.e. mypurecloud.ie, mypurecloud.jp, mypurecloud.com.au)
 
+**Note:** If desired, the clientId and clientSecret can be passed as command line parameters and omitted from the config file. See more about command line parameters in: [Running the application](Running-the-application).
+
 # requests
 
 This section of the config file contains configuration for API requests used to retrieve data from PureCloud. Each request type supports/requires a different combination of properties, but all properties are shown below. 
