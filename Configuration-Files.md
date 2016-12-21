@@ -1,11 +1,19 @@
-The Open Data Exporter is fully configurable via a JSON config file. This page is a TLDR guide for the config file. For in-depth information, see the deep dive guides:
+The Open Data Exporter is fully configurable via a JSON config file. This page is a TLDR guide for the config file. For in-depth information, see the deep dive guides.
 
-1. [Deep Dive: Requests](Deep-Dive-|-Requests)
-2. [Deep Dive: Transforms](Deep-Dive-|-Transforms)
-3. [Deep Dive: Templates](Deep-Dive-|-Templates)
-4. [Deep Dive: Exports](Deep-Dive-|-Exports)
-5. [Deep Dive: Configurations](Deep-Dive-|-Configurations)
-6. [Deep Dive: Jobs](Deep-Dive-|-Jobs)
+# Table of Contents
+* [pureCloud](#purecloud)
+* [requests](#requests)
+  * [Deep Dive: Requests](Deep-Dive-|-Requests)
+* [transforms](#transforms)
+  * [Deep Dive: Transforms](Deep-Dive-|-Transforms)
+* [templates](#templates)
+  * [Deep Dive: Templates](Deep-Dive-|-Templates)
+* [exports](#exports)
+  * [Deep Dive: Exports](Deep-Dive-|-Exports)
+* [configurations](#configurations)
+  * [Deep Dive: Configurations](Deep-Dive-|-Configurations)
+* [jobs](#jobs)
+  * [Deep Dive: Jobs](Deep-Dive-|-Jobs)
 
 Top level schema:
 
