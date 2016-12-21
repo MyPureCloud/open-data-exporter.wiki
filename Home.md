@@ -34,7 +34,7 @@ The Open Data Exporter is a configurable node.js service that executes PureCloud
 
 ## Dependency Information
 
-* [PureCloud API SDK](https://www.npmjs.com/package/purecloud_api_sdk_javascript) - Used to make Platform API calls to PureCloud
+* [PureCloud API SDK](https://developer.mypurecloud.com/api/rest/client-libraries/javascript/latest/) - Used to make Platform API calls to PureCloud
 * [q](https://www.npmjs.com/package/q) - Module for promises
 * [Moment.js](http://momentjs.com/) - Used for date manipulation
 * [Moment Timezone](http://momentjs.com/timezone/) - Extension of Moment.js to handle timezones
