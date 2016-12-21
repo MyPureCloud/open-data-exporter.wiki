@@ -109,7 +109,7 @@ This request type makes an API request to [POST /api/v2/analytics/conversations/
 
 ### Schema
 
-The following schema is supported for the _conversationDetail_ request. Empty strings/objects and values in angle brackets ("&lt;text>") should be replaced with actual values.
+The following schema is supported for the _conversationDetail_ request. Empty strings/objects and values in angle brackets ("&lt;text>") should be replaced with actual values. `getAllPages` should be set to a boolean value.
 
 ```json
 {
@@ -117,6 +117,7 @@ The following schema is supported for the _conversationDetail_ request. Empty st
   "type": "conversationDetail",
   "strategy": "single",
   "body": {},
+  "getAllPages": true,
   "transforms": {
     "<transform_name>": {
       "$ref": "#/transforms/<transform_name>"
@@ -134,7 +135,7 @@ This request type makes an API request to [POST /api/v2/analytics/conversations/
 
 ### Schema
 
-The following schema is supported for the *conversationAggregate* request. Empty strings/objects and values in angle brackets ("&lt;text>") should be replaced with actual values.
+The following schema is supported for the *conversationAggregate* request. Empty strings/objects and values in angle brackets ("&lt;text>") should be replaced with actual values. `getAllPages` should be set to a boolean value.
 
 ```json
 {
@@ -142,6 +143,7 @@ The following schema is supported for the *conversationAggregate* request. Empty
   "type": "conversationAggregate",
   "strategy": "single",
   "body": {},
+  "getAllPages": true,
   "transforms": {
     "<transform_name>": {
       "$ref": "#/transforms/<transform_name>"
@@ -159,7 +161,7 @@ This request type makes an API request to [POST /api/v2/analytics/users/aggregat
 
 ### Schema
 
-The following schema is supported for the *userAggregate* request. Empty strings/objects and values in angle brackets ("&lt;text>") should be replaced with actual values.
+The following schema is supported for the *userAggregate* request. Empty strings/objects and values in angle brackets ("&lt;text>") should be replaced with actual values. `getAllPages` should be set to a boolean value.
 
 **Note:** The _collection_ and _target_ properties should only be set when `strategy == repeat`.
 
@@ -171,6 +173,7 @@ The following schema is supported for the *userAggregate* request. Empty strings
   "collection": "",
   "target": "",
   "body": {},
+  "getAllPages": true,
   "transforms": {
     "<transform_name>": {
       "$ref": "#/transforms/<transform_name>"
