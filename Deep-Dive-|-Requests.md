@@ -25,6 +25,28 @@ The `requests` property is an object containing configuration objects used to ma
 * Replace `<request_name>` with any name desired. This name is only used for reference purposes
 * Not all request types support all properties. See the query type documentation below for details
 
+# Table of Contents
+* [Property Documentation](#property-documentation)
+  * [name](#name)
+  * [type](#type)
+  * [strategy](#strategy)
+  * [collection](#collection)
+  * [target](#target)
+  * [body](#body)
+  * [parameters](#parameters)
+  * [getAllPages](#getallpages)
+  * [transforms](#transforms)
+  * [customData](#customdata)
+* [Request Types](#request-types)
+  * [conversationDetail](#conversationdetail)
+    * [Schema](#schema)
+  * [conversationAggregate](#conversationaggregate)
+    * [Schema](#schema-1)
+  * [userAggregate](#useraggregate)
+    * [Schema](#schema-2)
+  * [getUsers](#getusers)
+    * [Schema](#schema-3)
+
 # Property Documentation
 
 ## name
