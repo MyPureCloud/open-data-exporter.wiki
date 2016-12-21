@@ -12,7 +12,7 @@ The Open Data Exporter is a configurable node.js service that executes PureCloud
 	4. [Deep Dive | Exports](Deep-Dive-|-Exports)
 	5. [Deep Dive | Configurations](Deep-Dive-|-Configurations)
 	6. [Deep Dive | Jobs](Deep-Dive-|-Jobs)
-3. [Running the application](running-the-application)
+3. [Running the application](Running-the-application)
 
 # Examples
 
