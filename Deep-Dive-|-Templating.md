@@ -86,31 +86,66 @@ Additionally, all _.js_ files found in `./extensions/standard` are automatically
 * The location of the module must have access to all required node dependencies. The recommended pattern is to place them in the `src/extensions/<yourmodule>/` directory and add your dependencies to `src/package.json`. This will give your modules access to any modules defined in package.json and will automatically install them when running `npm install`.
 * Don't include your module with a name that will conflict with anything else. For example, _vars_, _data_, _job_, and _configuration_ are all bad choices and will break the application.
 
-# Basic Syntax
+## Compile-time vs Evaluation-time vars
 
-## Variable Evaluation
+The template execution process is done in two steps. 
 
-The most basic operation is to evaluate a variable. To do this, use the syntax `{{# varname }}` where _varname_ is the name of the variable to evaluate. This can include subobjects like `def.vars.myvar`.
+First, the template is compiled by parsing the template into a JavaScript function that can be executed. During the compilation, the only valid root variable is the `def` object. 
 
-Given `def.data` contains this object:
+Second, the resulting JavaScript function from the compilation process is executed. During the execution stage, the only valid root variable is `it`. 
+
+The standard expectation is that `def` and `it` can be used interchangeably and will be the exact same object. The templates `{{#def.data.name}}` and `{{#it.data.name}}` will result in the exact same output.
+
+There are some exceptions, however:
+
+* Collection iteration in templates can only be done on the `it` variable. Attempts to iterate a collection using the `dev` variable will cause a compilation error to be thrown when compiling the template.
+* When executing repeating requests, `def` will contain the standard object, but `it` will contain the current collection member that is in context for the request.
+
+# Template Syntax
+
+The following sections will assume that the `def` object is defined as:
 
 ```json
 {
-  "name": "Steve",
-  "age": 25,
-  "address": {
-    "street": "123 Strasse St.",
-    "city": "Denver",
-    "state": "CO",
-    "zip": "80123"
+  "vars": {
+    "myInt": 5,
+    "myString": "a value"
+  },
+  "data": {
+    "name": "Steve",
+    "age": 25,
+    "address": {
+      "street": "123 Strasse St.",
+      "city": "Denver",
+      "state": "CO",
+      "zip": "80123"
+    },
+    "cars": [
+      {
+        "make": "Ford",
+        "model": "Mustang"
+      },
+      {
+        "make": "Subaru",
+        "model": "WRX"
+      }
+    ]
+  },
+  "helpers": {
+    "addNumbers": function(num1, num2) { return num1 + num2; },
+    "flattenAddress": function(data) { data.fullAddress = data.address.street + ', ' + data.address.city + ', ' + data.address.state + ' ' + data.address.zip; }
   }
 }
 ```
 
+## Variable Evaluation
+
+The most basic operation is to evaluate a variable. To do this, use the syntax `{{# varname }}` where _varname_ is the name of the variable to evaluate. This can include subobjects like `def.vars.myString`.
+
 This template:
 
 ```Handlebars
-Steve is {{#def.data.age}} years old and lives on {{#def.data.address.street}}.
+{{#def.data.name}} is {{#def.data.age}} years old and lives on {{#def.data.address.street}}.
 ```
 
 will evaluate to:
@@ -118,4 +153,88 @@ will evaluate to:
 ```
 Steve is 25 years old and lives on 123 Strasse St..
 ```
-    
+
+## Calling functions
+
+Functions that have been loaded from external modules can be executed in a template. The value returned from the function will be inserted into the template. The value should be a string or other primitive type. The value will have .toString() invoked on it and will insert "_[object Object]_" into the template if the value isn't a primitive type.
+
+This template:
+
+```Handlebars
+{{#def.data.name}} is {{#def.data.age}} years old now. In {{#def.vars.myInt}} years, he will be {{#def.helpers.addNumbers(def.data.age, def.vars.myInt)}}.
+```
+
+will evaluate to:
+
+```
+Steve is 25 years old now. In 5 years he will be 30.
+```
+
+## Assigning the result of a function to a variable
+
+In some cases it may be useful to assign the output of a function to a variable. When doing so, the function may return any type and the value returned will be stored in the variable, even if an object is returned.
+
+This template:
+
+```Handlebars
+{{#(def.data.futureAge=def.helpers.addNumbers(def.data.age, def.vars.myInt)) && ""}}
+```
+
+will evaluate to an empty string and will not display any data. However, after executing this expression, this template:
+
+```Handlebars
+{{#def.data.name}} will be {{#def.data.futureAge}} years old in {{#def.vars.myInt}} years.
+```
+
+will evaluate to:
+
+```
+Steve will be 30 years old in 5 years.
+```
+
+The syntax for variable assignment can be genericised as `{{#(expression) && ""}}`.
+
+## Using functions to manipulate objects
+
+All objects passed into functions are passed by reference and can be manipulated without a need to return any value. This use of functions is particularly useful for creating transforms.
+
+This template:
+
+```Handlebars
+{{#def.helpers.flattenAddress(def.data)}}
+```
+
+will evaluate to an empty string since no value is returned. However, `def.data.fullAddress` will now have a value. After executing the template above, this template:
+
+```Handlebars
+{{#def.data.name}} lives at {{#def.data.fullAddress}}.
+```
+
+will evaluate to:
+
+```
+Steve lives at 123 Strasse St., Denver, CO 80123.
+```
+
+## Iterating collections
+
+Collections can be iterated to execute a template for each member of the collection. The template for iteration is everything that is contained between the open and closing expressions for an array.
+
+To mark the beginning of an iteration template, use the format: `{{~collection :varname}}`. To mark the end of the iteration template, use the format: `{{~}}`. Within the template, the current item in the collection can be accessed with the format: `{{=varname}}`. 
+
+This template:
+
+```Handlebars
+{{#def.data.name}} owns these cars: {{~it.data.cars :car}} a {{=car.make}} {{=car.model}}, {{~}}.
+```
+
+will evaluate to:
+
+```
+Steve owns these cars: a Ford Mustang, a Subaru WRX, .
+```
+
+**Tips**
+
+* The output has a trailing ", " at the end. Iterating data sets like this may be better handled by a function because the function can trim trailing characters or execute different logic per array member. Template collection iteration is well suited for use cases where each iteration ends in a newline or there are no trailing characters used.
+* Iterating collections is only possible using the `it` variable. For more information, see the section _Compile-time vs Evaluation-time vars_ above.
