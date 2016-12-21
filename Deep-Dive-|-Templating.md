@@ -105,7 +105,7 @@ There are some exceptions, however:
 
 The following sections will assume that the `def` object is defined as:
 
-```json
+```javascript
 {
   "vars": {
     "myInt": 5,
