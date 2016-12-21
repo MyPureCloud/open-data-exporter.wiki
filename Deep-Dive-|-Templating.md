@@ -1,5 +1,21 @@
 Open Data Exporter uses [doT](http://olado.github.io/doT/) to compile and render templates. doT is similar to _handlebars_ or _mustache_ in that it uses double curly braces (`{{ }}`) for expressions, but doT is _much_ more powerful. doT allows not only variable evaluation, but also array iteration, variable assignment, and inline JavaScript function calls, all from within an expression. 
 
+# Table of Contents
+* [Variables and Data](#variables-and-data)
+  * [The def object](#the-def-object)
+    * [def.vars - default properties](#defvars---default-properties)
+    * [def.vars - custom data loading](#defvars---custom-data-loading)
+    * [def.vars - derived properties](#defvars---derived-properties)
+    * [def.vars - special properties](#defvars---special-properties)
+  * [External Modules (JavaScript Functions)](#external-modules-javascript-functions)
+  * [Compile-time vs Evaluation-time vars](#compile-time-vs-evaluation-time-vars)
+* [Template Syntax](#template-syntax)
+  * [Variable Evaluation](#variable-evaluation)
+  * [Calling functions](#calling-functions)
+  * [Assigning the result of a function to a variable](#assigning-the-result-of-a-function-to-a-variable)
+  * [Using functions to manipulate objects](#using-functions-to-manipulate-objects)
+  * [Iterating collections](#iterating-collections)
+
 # Variables and Data
 
 Before covering the ins and outs of templating, it's important to first understand the variables and data used in templates.
