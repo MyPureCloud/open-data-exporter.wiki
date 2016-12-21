@@ -23,7 +23,7 @@ The `requests` property is an object containing configuration objects used to ma
 **Notes**
 
 * Replace `<request_name>` with any name desired. This name is only used for reference purposes
-* Not all request types support all properties. See the query type documentation below for details
+* Not all request types support all properties. See the request type documentation below for details
 
 # Table of Contents
 * [Property Documentation](#property-documentation)
@@ -69,17 +69,17 @@ _(string)_ The manner in which to execute the request. The following values are 
 * **single** Executes the request once
 * **repeat** Repeats the request for each member of a collection
 
-**About repeating queries**
+**About repeating requests**
 
-The query will be compiled as a template and executed independently for each member of the collection. The collection member will be set to `def.data` each time. This means that the request body and/or parameters should contain templates that make use of `def.data` to make each request unique. The result of each query will be set to the path defined in the property `target`.
+The request will be compiled as a template and executed independently for each member of the collection. The collection member will be set to `def.data` each time. This means that the request body and/or parameters should contain templates that make use of `def.data` to make each request unique. The result of each request will be set to the path defined in the property `target`.
 
 ## collection
 
-_(string)_ The path to the collection to iterate for the a _repeat_ strategy request. This should be a collection contained within the `def` variable (e.g. `def.data.my_query_.results`). 
+_(string)_ The path to the collection to iterate for the a _repeat_ strategy request. This should be a collection contained within the `def` variable (e.g. `def.data.my_request.results`). 
 
 ## target
 
-_(string)_ The path to the property to set data to when using a repeating query. This property supports templating and will be compiled for each item in the collection.
+_(string)_ The path to the property to set data to when using a repeating request. This property supports templating and will be compiled for each item in the collection.
 
 ## body
 
@@ -91,11 +91,11 @@ _(Object)_ An object of key/value pairs to provide query and path parameters for
 
 ## getAllPages
 
-_(boolean, default: false)_ If `true`, the query will be executed multiple times (when necessary) to retrieve all pages in the result set. The result entities for pages > 1 will be aggregated into the result set from the first page.
+_(boolean, default: false)_ If `true`, the request will be executed multiple times (when necessary) to retrieve all pages in the result set. The result entities for pages > 1 will be aggregated into the result set from the first page.
 
 ## transforms
 
-_(Object)_ An object of key/value pairs referencing the transforms to be applied _before_ executing the query. The transform's template will have the query object available for reading/writing as `def.vars.query`.
+_(Object)_ An object of key/value pairs referencing the transforms to be applied _before_ executing the request. The transform's template will have the request object available for reading/writing as `def.vars.request`.
 
 ## customData
 
@@ -115,7 +115,7 @@ The following schema is supported for the _conversationDetail_ request. Empty st
 {
   "name": "",
   "type": "conversationDetail",
-  "strategy": "query",
+  "strategy": "single",
   "body": {},
   "transforms": {
     "<transform_name>": {
@@ -140,7 +140,7 @@ The following schema is supported for the *conversationAggregate* request. Empty
 {
   "name": "",
   "type": "conversationAggregate",
-  "strategy": "query",
+  "strategy": "single",
   "body": {},
   "transforms": {
     "<transform_name>": {
@@ -194,7 +194,7 @@ The following schema is supported for the *getUsers* request. Empty strings/obje
 {
   "name": "",
   "type": "getUsers",
-  "strategy": "query",
+  "strategy": "single",
   "parameters": {
     "<key>": "<value>"
   },

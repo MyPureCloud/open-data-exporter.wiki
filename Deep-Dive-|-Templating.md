@@ -78,7 +78,7 @@ The following custom data properties are explicitly used by the application:
 
 * **interval** Overrides the default interval (PT30M). Must be a valid [ISO-8601 duration](https://en.wikipedia.org/wiki/ISO_8601#Durations).
 * **timezoneOverride** Overrides the default timezone (environment context) for all date objects. Timezones are parsed using [moment-timezone](http://momentjs.com/timezone/) and should be in a valid [tz database format](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) (e.g `America/Indianapolis`). Numeric offsets are not allowed because they do not reflect DST observance.
-* **query** Do not attempt to set this. When executing transforms during the query templating process, `def.vars.query` is set to the query body object and is cleared afterwards.
+* **request** Do not attempt to set this. When executing transforms during the request templating process, `def.vars.request` is set to the request body object and is cleared afterwards.
 
 ## External Modules (JavaScript Functions)
 

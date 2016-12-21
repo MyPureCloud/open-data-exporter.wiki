@@ -54,7 +54,7 @@ Schema:
 
 # requests
 
-This section of the config file contains configuration for API requests used to retrieve data from PureCloud. Each query type supports/requires a different combination of properties, but all properties are shown below. 
+This section of the config file contains configuration for API requests used to retrieve data from PureCloud. Each request type supports/requires a different combination of properties, but all properties are shown below. 
 
 For additional information, see [Deep Dive: Requests](Deep-Dive-|-Requests).
 
