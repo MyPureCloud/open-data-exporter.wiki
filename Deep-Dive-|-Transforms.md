@@ -8,7 +8,8 @@ The `transforms` property is an object containing configuration objects used to 
       "type": "transform",
       "expressions": [
         ""
-      ]
+      ],
+      "customData": {}
     }
   }
 }
@@ -17,6 +18,13 @@ The `transforms` property is an object containing configuration objects used to 
 **Notes**
 
 * Replace `<transform_name>` with any name desired. This name is only used for reference purposes
+
+# Table of Contents
+* [Property Documentation](#property-documentation)
+  * [name](#name)
+  * [type](#type)
+  * [expressions](#expressions)
+  * [customData](#customData)
 
 # Property Documentation
 
@@ -33,3 +41,7 @@ _(string)_ The `type` property must be set to `transform`. This is required beca
 _(string[])_ The collection of expressions to execute. The expressions will be processed in the order in which they are defined in the collection. The expressions must conform to doT template syntax. For more information on templating, see [Deep Dive | Templating](Deep-Dive-|-Templating).
 
 The purpose of expressions is to modify data in place, so the output of the template is discarded. Expressions should be used to invoke functions that will alter a data object or assign function output to a variable.
+
+## customData
+
+*(Object)* An object of key/value pairs defining custom data to be made available to the request and template. Each key/value pair will be set to `def.vars` as `def.vars[key] = value`.
