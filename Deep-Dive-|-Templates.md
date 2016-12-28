@@ -22,7 +22,7 @@ The `templates` property is an object containing configuration objects used to t
   * [name](#name)
   * [template](#template)
   * [fileName](#filename)
-  * [customData](#customData)
+  * [customData](#customdata)
 
 # Property Documentation
 

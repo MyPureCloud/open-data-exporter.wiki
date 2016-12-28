@@ -24,7 +24,7 @@ The `transforms` property is an object containing configuration objects used to 
   * [name](#name)
   * [type](#type)
   * [expressions](#expressions)
-  * [customData](#customData)
+  * [customData](#customdata)
 
 # Property Documentation
 
