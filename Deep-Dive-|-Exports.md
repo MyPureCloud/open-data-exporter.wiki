@@ -17,6 +17,13 @@ The `exports` property is an object containing configuration objects used to exp
 
 * Replace `<export_name>` with any name desired. This name is only used for reference purposes
 
+# Table of Contents
+* [Property Documentation](#property-documentation)
+  * [name](#name)
+  * [type](#type)
+  * [destination](#destination)
+  * [customData](#customdata)
+
 # Property Documentation
 
 ## name
