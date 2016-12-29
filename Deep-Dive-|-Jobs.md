@@ -17,6 +17,12 @@ The `jobs` property is an object that defines which configurations should be exe
 
 * Replace `<job_name>` with any name desired. This name is only used for reference purposes
 
+# Table of Contents
+* [Property Documentation](#property-documentation)
+  * [name](#name)
+  * [configurations](#configurations)
+  * [cron](#cron)
+
 # Property Documentation
 
 ## name
