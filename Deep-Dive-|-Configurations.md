@@ -19,6 +19,16 @@ The `configurations` property is an object containing configuration objects that
 
 * Replace `<configuration_name>` with any name desired. This name is only used for reference purposes
 
+# Table of Contents
+* [Configuration Processing](#configuration-processing)
+* [Property Documentation](#property-documentation)
+  * [name](#name)
+  * [externalModules](#externalmodules)
+  * [executionPlan](#executionplan)
+  * [templates](#templates)
+  * [exports](#exports)
+  * [customData](#customdata)
+
 # Configuration Processing
 
 When processing a configuration object, the properties are processed in this order
