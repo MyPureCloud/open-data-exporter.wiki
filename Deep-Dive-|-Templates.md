@@ -6,6 +6,7 @@ The `templates` property is an object containing configuration objects used to t
     "<template_name>": {
       "name": "",
       "template": "",
+      "templateFile": "",
       "fileName": "",
       "customData": {}
     }
@@ -21,6 +22,7 @@ The `templates` property is an object containing configuration objects used to t
 * [Property Documentation](#property-documentation)
   * [name](#name)
   * [template](#template)
+  * [templateFile(#templatefile)
   * [fileName](#filename)
   * [customData](#customdata)
 
@@ -33,6 +35,10 @@ The `templates` property is an object containing configuration objects used to t
 ## template
 
 *(string)* The template is used to generate output using API data after transforms have been applied. The result of the template is exported to a file with the given *fileName* based on the configured exports. For more information on templating, see [Deep Dive | Templating](Deep-Dive-|-Templating).
+
+## templateFile
+
+*(string)* Instead of providing a template inline using the `template` property, a path to a file can be provided that contains the contents of the template. This file's contents will be read at the time the template is processed. This property will only be used if `template` is not specified.
 
 ## fileName
 
