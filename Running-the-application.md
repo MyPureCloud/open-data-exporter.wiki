@@ -13,7 +13,7 @@ To refine the execution of the application, the following command line parameter
 * **/showOutput** - log template output to the console, requires log level >= info
 * **/debugAPI** - trace API information from the PureCloud API
 * **/loglevel=_&lt;level>_** - (default: verbose) enables logging up to and including the specified level: error < warning < info < debug < verbose
-* **/config=_&lt;path>_** - (default: ./config.json) path to the config file to load
+* **/config=_&lt;path>_** - (default: ./config.json) path to the config file to load. Relative paths provided here will be resolved relative to the location of index.js.
 * **/jobs=_&lt;job,names>_** - comma separated list of jobs to execute immediately
 * **/clientId=_&lt;client ID>_** - Overrides the PureCloud OAuth client ID in the config file
 * **/clientSecret=_&lt;client secret>_** - Overrides the PureCloud OAuth client secret in the config file
