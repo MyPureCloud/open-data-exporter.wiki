@@ -48,6 +48,8 @@ The `requests` property is an object containing configuration objects used to ma
     * [Schema](#schema-3)
   * [getConversation](#getconversation)
     * [Schema](#schema-4)
+      * [Single Requests](#single-requests)
+      * [Repeating Requests](#repeating-requests)
 
 # Property Documentation
 
