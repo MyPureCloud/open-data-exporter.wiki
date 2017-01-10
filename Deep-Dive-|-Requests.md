@@ -224,11 +224,11 @@ This request type makes an API request to [GET /api/v2/conversations/{conversati
 
 The following schema is supported for the *getConversation* request. Empty strings/objects and values in angle brackets ("&lt;text>") should be replaced with actual values.
 
-**Single Requests**
+#### Single Requests
 
 For `strategy=single`, provide a value for the `conversationId` parameter. The result will be stored in `def.data.<request_name>`. Do not provide a value for collection.
 
-**Repeating Requests**
+#### Repeating Requests
 
 For `strategy=repeat`, provide a value for `collection` (some collection starting with `def.`). The collection should be an array of conversation IDs. The results for each item in the collection will be stored in `def.data.<request_name>.<conversation_id>`. 
 
