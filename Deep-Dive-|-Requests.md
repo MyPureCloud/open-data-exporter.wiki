@@ -46,6 +46,8 @@ The `requests` property is an object containing configuration objects used to ma
     * [Schema](#schema-2)
   * [getUsers](#getusers)
     * [Schema](#schema-3)
+  * [getConversation](#getconversation)
+    * [Schema](#schema-4)
 
 # Property Documentation
 
@@ -202,6 +204,43 @@ The following schema is supported for the *getUsers* request. Empty strings/obje
     "<key>": "<value>"
   },
   "getAllPages": true,
+  "transforms": {
+    "<transform_name>": {
+      "$ref": "#/transforms/<transform_name>"
+    }
+  },
+  "customData": {
+    "<key>": "<value>"
+  }
+}
+```
+
+## getConversation
+
+
+This request type makes an API request to [GET /api/v2/conversations/{conversationId}](https://developer.mypurecloud.com/api/rest/v2/conversations/index.html#getConversationsConversationId). 
+
+### Schema
+
+The following schema is supported for the *getConversation* request. Empty strings/objects and values in angle brackets ("&lt;text>") should be replaced with actual values.
+
+**Single Requests**
+
+For `strategy=single`, provide a value for the `conversationId` parameter. The result will be stored in `def.data.<request_name>`. Do not provide a value for collection.
+
+**Repeating Requests**
+
+For `strategy=repeat`, provide a value for `collection` (some collection starting with `def.`). The collection should be an array of conversation IDs. The results for each item in the collection will be stored in `def.data.<request_name>.<conversation_id>`. 
+
+```json
+{
+  "name": "",
+  "type": "getConversation",
+  "strategy": "",
+  "collection": "",
+  "parameters": {
+    "<key>": "<value>"
+  },
   "transforms": {
     "<transform_name>": {
       "$ref": "#/transforms/<transform_name>"
