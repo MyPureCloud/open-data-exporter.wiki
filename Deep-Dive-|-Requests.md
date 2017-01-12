@@ -12,7 +12,7 @@ The `requests` property is an object containing configuration objects used to ma
       "target": "",
       "body": {},
       "parameters": {},
-      "getAllPages": {},
+      "getAllPages": bool,
       "transforms": {},
       "customData": {}
     }
