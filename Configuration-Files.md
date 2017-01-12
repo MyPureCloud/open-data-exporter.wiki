@@ -19,7 +19,7 @@ Top level schema:
 
 ```json
 {
-  "purecloud": {},
+  "pureCloud": {},
   "requests": {},
   "transforms": {},
   "templates": {},
