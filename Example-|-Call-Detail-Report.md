@@ -74,3 +74,5 @@ This configuration:
 This job executes the `cdr_config` configuration.
 
 # Example
+
+![img](img/cdr.png)
