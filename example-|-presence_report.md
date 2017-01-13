@@ -1,4 +1,4 @@
-Configuration files, extensions, and templates can be found in the repo at https://github.com/MyPureCloud/open-data-exporter/tree/master/src/examples/abandon_report.
+Configuration files, extensions, and templates can be found in the repo at https://github.com/MyPureCloud/open-data-exporter/tree/master/src/examples/presence_report.
 
 # Table of Contents
 * [Overview](#overview)
