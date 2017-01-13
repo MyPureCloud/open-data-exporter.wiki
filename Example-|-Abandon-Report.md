@@ -32,6 +32,7 @@ This report retrieves conversation data where an ACD segment was abandoned and w
 * This request is of type `conversationDetail`, which makes an analytics query for conversation details. 
 * This query uses segment filters to match segments with `disconnectType=peer`, `purpose=acd`, and `mediaType=voice`. 
 * The strategy is single, but getAllPages is true, so the query is repeated until the analytics resource returns an empty data set to indicate that all results have been retrieved. The results from each request are aggregated into a single data set.
+* The body of the query uses the value from `def.vars.previousInterval` to dynamically gather data from the previous interval relative to whenever the job is executed.
 
 ## transforms
 
