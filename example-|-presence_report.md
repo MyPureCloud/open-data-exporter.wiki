@@ -1,5 +1,25 @@
 Configuration files, extensions, and templates can be found in the repo at https://github.com/MyPureCloud/open-data-exporter/tree/master/src/examples/abandon_report.
 
+# Table of Contents
+* [Overview](#overview)
+* [Configuration](#configuration)
+  * [requests](#requests)
+    * [presence_detail_request](#presence_detail_request)
+    * [user_resolution_query](#user_resolution_query)
+  * [transforms](#transforms)
+    * [agg_user_data_transform](#agg_user_data_transform)
+    * [populate_user_ids_transform](#populate_user_ids_transform)
+    * [write_data](#write_data)
+  * [templates](#templates)
+    * [presence_detail_template](#presence_detail_template)
+  * [exports](#exports)
+    * [presence_detail_export](#presence_detail_export)
+  * [configurations](#configurations)
+    * [presence_detail_config](#presence_detail_config)
+  * [jobs](#jobs)
+    * [presence_detail_job](#presence_detail_job)
+* [Example](#example)
+
 # Overview
 
 This report retrieves user presence and routing status detail data and writes it out to a user-centric report.
