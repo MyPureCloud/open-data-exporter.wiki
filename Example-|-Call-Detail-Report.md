@@ -1,5 +1,28 @@
 Configuration files, extensions, and templates can be found in the repo at https://github.com/MyPureCloud/open-data-exporter/tree/master/src/examples/call_detail_report
 
+# Table of Contents
+* [Overview](#overview)
+* [Configuration](#configuration)
+  * [requests](#requests)
+    * [cdr_request](#cdr_request)
+    * [cdr_conversation_details_request](#cdr_conversation_details_request)
+  * [transforms](#transforms)
+    * [cdr_segment_data_transform](#cdr_segment_data_transform)
+    * [cdr_coalesce_conversation_ids_transform](#cdr_coalesce_conversation_ids_transform)
+    * [cdr_aggregate_participant_attributes_transform](#cdr_aggregate_participant_attributes_transform)
+    * [cdr_ensure_attributes_transform](#cdr_ensure_attributes_transform)
+    * [write_data](#write_data)
+  * [templates](#templates)
+    * [cdr_template](#cdr_template)
+  * [exports](#exports)
+    * [cdr_export](#cdr_export)
+  * [configurations](#configurations)
+    * [cdr_config](#cdr_config)
+  * [jobs](#jobs)
+    * [cdr_job](#cdr_job)
+  * [customData](#customdata)
+* [Example](#example)
+
 # Overview
 
 This example illustrates using the results of one request to make additional requests. Specifically, the results from an analytics conversation detail query are used to generate a list of conversations to request individually for the purpose of retrieving participant data that is not available in the analytics data. The configuration adds the participant data to the analytics data, and the output template display the value of the custom participant attribute `accountNumber`.
@@ -72,6 +95,10 @@ This configuration:
 ### cdr_job
 
 This job executes the `cdr_config` configuration.
+
+## customData
+
+This configuration has a global custom data property of `"company": "Genesys"`. This makes the company name available via `def.vars.company`.
 
 # Example
 
