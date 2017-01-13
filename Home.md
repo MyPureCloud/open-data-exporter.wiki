@@ -16,11 +16,11 @@ The Open Data Exporter is a configurable node.js service that executes PureCloud
 
 # Examples
 
-* [Abandon Report](example-abandon-report)
-* [Call Detail Report](call-detail-report)
-* [Presence Report](presence_report)
-* [Verint Agent Scorecard Report](verint-agent-scorecard-report)
-* [Verint Media Statistics report](verint-media-statistics-report)
+* [Abandon Report](example-|-abandon-report)
+* [Call Detail Report](example-|-call-detail-report)
+* [Presence Report](example-|-presence_report)
+* [Verint Agent Scorecard Report](example-|-verint-agent-scorecard-report)
+* [Verint Media Statistics report](example-|-verint-media-statistics-report)
 
 # Additional Resources
 
